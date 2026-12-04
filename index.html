@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EssentinalsHub | Ultra Key System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --white: #fff;
+    --gray: #888;
+    --black: #050505;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: #050505;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+}
+
+/* BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: -2;
+    background:
+        radial-gradient(ellipse at 50% 0%, #292929 0%, transparent 55%),
+        #050505;
+}
+
+.grid {
+    position: absolute;
+    inset: -50%;
+    width: 200%;
+    height: 200%;
+    background-image:
+        linear-gradient(#ffffff0a 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff0a 1px, transparent 1px);
+    background-size: 48px 48px;
+    transform: perspective(500px) rotateX(55deg);
+    animation: gridMove 20s linear infinite;
+    mask-image: linear-gradient(to bottom, transparent, black 40%, transparent);
+}
+
+@keyframes gridMove {
+    from { transform: perspective(500px) rotateX(55deg) translateY(0); }
+    to { transform: perspective(500px) rotateX(55deg) translateY(48px); }
+}
+
+.aurora {
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    border-radius: 50%;
+    filter: blur(150px);
+    opacity: .12;
+    background: white;
+    animation: auroraMove 12s ease-in-out infinite alternate;
+}
+
+.aurora.a1 {
+    top: -250px;
+    left: -150px;
+}
+
+.aurora.a2 {
+    bottom: -300px;
+    right: -150px;
+    animation-delay: -5s;
+}
+
+@keyframes auroraMove {
+    0% { transform: translate(0,0) scale(.8); }
+    50% { transform: translate(130px,100px) scale(1.3); }
+    100% { transform: translate(-80px,150px) scale(.9); }
+}
+
+/* PARTICLES */
+
+#particles {
+    position: absolute;
+    inset: 0;
+}
+
+.particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px white;
+    animation: particleUp linear infinite;
+}
+
+@keyframes particleUp {
+    from {
+        transform: translateY(110vh) scale(.4);
+        opacity: 0;
+    }
+    20% { opacity: .8; }
+    80% { opacity: .5; }
+    to {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* MAIN CARD */
+
+.container {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    padding: 34px 26px 25px;
+    border-radius: 27px;
+    background: linear-gradient(145deg, #171717ed, #080808f5);
+    border: 1px solid #ffffff25;
+    backdrop-filter: blur(30px);
+    box-shadow:
+        0 30px 100px #000,
+        0 0 50px #ffffff0c,
+        inset 0 1px 0 #ffffff15;
+    overflow: hidden;
+    animation: cardEntrance 1s cubic-bezier(.16,1,.3,1);
+}
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(45px) scale(.93);
+        filter: blur(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* CARD BORDER LIGHT */
+
+.container::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    padding: 1px;
+    border-radius: inherit;
+    background: conic-gradient(
+        from var(--angle),
+        transparent 0deg,
+        #ffffff80 60deg,
+        transparent 120deg,
+        #ffffff30 180deg,
+        transparent 240deg,
+        #ffffff70 300deg,
+        transparent 360deg
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box,
+                  linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: borderRotate 8s linear infinite;
+}
+
+@property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes borderRotate {
+    to { --angle: 360deg; }
+}
+
+/* CORNER TIMER */
+
+.corner-timer {
+    position: absolute;
+    top: 17px;
+    right: 17px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 11px;
+    border: 1px solid #ffffff25;
+    background: #ffffff0a;
+    border-radius: 10px;
+    box-shadow: 0 0 20px #ffffff08;
+    animation: fadeDown .9s ease;
+    z-index: 2;
+}
+
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.timer-dot {
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px white;
+    animation: timerBlink 1.3s infinite;
+}
+
+@keyframes timerBlink {
+    50% { opacity: .2; box-shadow: 0 0 2px white; }
+}
+
+#timer {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    color: white;
+    letter-spacing: .5px;
+}
+
+/* HEADER */
+
+.header {
+    text-align: center;
+    padding-top: 16px;
+    animation: fadeUp .9s .1s both;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* LOGO */
+
+.logo-wrap {
+    position: relative;
+    width: 85px;
+    height: 85px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-ring {
+    position: absolute;
+    inset: 0;
+    border: 1px solid #ffffff70;
+    border-radius: 25px;
+    animation: ringRotate 8s linear infinite;
+}
+
+.logo-ring::before {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 15px white;
+}
+
+@keyframes ringRotate {
+    to { transform: rotate(360deg); }
+}
+
+.logo {
+    width: 69px;
+    height: 69px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #303030, #080808);
+    border: 1px solid #ffffff70;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 38px;
+    font-weight: 900;
+    box-shadow: 0 0 35px #ffffff20,
+                inset 0 0 20px #ffffff15;
+    animation: logoFloat 4s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+h1 {
+    margin-top: 23px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-shadow: 0 0 25px #ffffff35;
+}
+
+.subtitle {
+    margin-top: 9px;
+    color: #858585;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* STATUS */
+
+.status {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 23px;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    color: #aaa;
+    animation: fadeUp .9s .25s both;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 12px white;
+}
+
+/* KEY MENU */
+
+.key-section {
+    position: relative;
+    margin-top: 29px;
+    padding: 20px 15px 16px;
+    background: linear-gradient(145deg, #ffffff0d, #ffffff03);
+    border: 1px solid #ffffff28;
+    border-radius: 17px;
+    overflow: hidden;
+    transition: .4s;
+    animation: menuEntrance .9s .35s both;
+}
+
+@keyframes menuEntrance {
+    from { opacity: 0; transform: translateY(25px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.key-section:hover {
+    transform: translateY(-5px);
+    border-color: #ffffff80;
+    box-shadow: 0 15px 40px #ffffff12;
+}
+
+/* KEY MENU LIGHT SWEEP */
+
+.key-section::before {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: -120%;
+    width: 80%;
+    height: 300%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffffff20,
+        transparent
+    );
+    transform: rotate(25deg);
+    animation: keySweep 5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes keySweep {
+    0%, 30% { left: -120%; }
+    80%, 100% { left: 150%; }
+}
+
+/* KEY LABEL */
+
+.label {
+    position: relative;
+    color: #aaa;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 13px;
+}
+
+/* KEY DISPLAY */
+
+.key-box {
+    position: relative;
+    min-height: 60px;
+    padding: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #050505;
+    border: 1px solid #ffffff20;
+    border-radius: 12px;
+    transition: .35s;
+    overflow: hidden;
+}
+
+.key-box::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent, #ffffff09, transparent);
+    transform: translateX(-100%);
+    animation: keyGlow 4s infinite;
+}
+
+@keyframes keyGlow {
+    50%, 100% { transform: translateX(100%); }
+}
+
+.key-box:hover {
+    border-color: #ffffff75;
+    box-shadow: inset 0 0 25px #ffffff0c,
+                0 0 20px #ffffff10;
+}
+
+.key-text {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    line-height: 2;
+    letter-spacing: .5px;
+    text-align: center;
+    overflow-wrap: anywhere;
+    text-shadow: 0 0 12px #ffffff70;
+    animation: keyReveal .8s ease;
+}
+
+@keyframes keyReveal {
+    from {
+        opacity: 0;
+        filter: blur(10px);
+        transform: scale(.94);
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: scale(1);
+    }
+}
+
+/* COPY BUTTON */
+
+.copy-btn {
+    position: relative;
+    width: 100%;
+    margin-top: 14px;
+    padding: 16px;
+    border: none;
+    border-radius: 11px;
+    background: white;
+    color: black;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.copy-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 80%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, #00000020, transparent);
+    transform: skewX(-25deg);
+    transition: .7s;
+}
+
+.copy-btn:hover::before {
+    left: 150%;
+}
+
+.copy-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px #ffffff30;
+    background: #e9e9e9;
+}
+
+.copy-btn:active {
+    transform: scale(.96);
+}
+
+.copy-btn span {
+    position: relative;
+    z-index: 1;
+}
+
+/* BUTTON RIPPLE */
+
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: #00000020;
+    transform: scale(0);
+    animation: ripple .6s linear;
+    pointer-events: none;
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(5);
+        opacity: 0;
+    }
+}
+
+/* FOOTER */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    padding-top: 17px;
+    border-top: 1px solid #ffffff15;
+    color: #666;
+    font-size: 9px;
+    letter-spacing: .5px;
+    animation: fadeUp 1s .5s both;
+}
+
+/* TOAST */
+
+.toast {
+    position: absolute;
+    left: 50%;
+    bottom: 70px;
+    transform: translate(-50%,20px);
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: white;
+    color: black;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .5px;
+    opacity: 0;
+    pointer-events: none;
+    white-space: nowrap;
+    transition: .35s;
+    z-index: 5;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%,0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 400px) {
+    .container {
+        padding: 28px 19px 22px;
+    }
+
+    h1 { font-size: 18px; }
+    .logo-wrap { width: 76px; height: 76px; }
+    .logo { width: 63px; height: 63px; }
+    .corner-timer { top: 12px; right: 12px; }
+    #timer { font-size: 9px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="grid"></div>
+    <div class="aurora a1"></div>
+    <div class="aurora a2"></div>
+    <div id="particles"></div>
+</div>
+
+<div class="container">
+
+    <div class="corner-timer">
+        <span class="timer-dot"></span>
+        <span id="timer">24:00:00</span>
+    </div>
+
+    <div class="header">
+
+        <div class="logo-wrap">
+            <div class="logo-ring"></div>
+            <div class="logo">E</div>
+        </div>
+
+        <h1>ESSENTINALSHUB</h1>
+        <p class="subtitle">ULTRA PREMIUM KEY SYSTEM</p>
+
+    </div>
+
+    <div class="status">
+        <span class="status-dot"></span>
+        SYSTEM ONLINE
+    </div>
+
+    <div class="key-section">
+
+        <div class="label">YOUR ACCESS KEY</div>
+
+        <div class="key-box">
+            <div class="key-text" id="currentKey">
+                GENERATING KEY...
+            </div>
+        </div>
+
+        <button class="copy-btn" id="copyBtn" onclick="copyKey(event)">
+            <span id="copyText">COPY KEY</span>
+        </button>
+
+    </div>
+
+    <div class="footer">
+        <span>ESSENTINALSHUB</span>
+        <span>© 2026 ALL RIGHTS RESERVED</span>
+    </div>
+
+    <div class="toast" id="toast">
+        ✓ KEY COPIED SUCCESSFULLY
+    </div>
+
+</div>
+
+<script>
+
+/* KEY SYSTEM */
+
+const PREFIX = "EssentinalsHubKey";
+const SUFFIX = "4";
+const DAY = 86400000;
+const STORAGE_KEY = "essentialshub_ultra_key";
+
+let keyData;
+
+function generateKey() {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    const randomValues = new Uint32Array(32);
+    crypto.getRandomValues(randomValues);
+
+    let middle = "";
+
+    for (let i = 0; i < 32; i++) {
+        middle += chars[randomValues[i] % chars.length];
+    }
+
+    return PREFIX + middle + SUFFIX;
+}
+
+/* CREATE KEY AND SAVE EXPIRATION */
+
+function loadKey() {
+    const now = Date.now();
+
+    try {
+        keyData = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    } catch {
+        keyData = null;
+    }
+
+    if (
+        !keyData ||
+        typeof keyData.key !== "string" ||
+        typeof keyData.expiresAt !== "number" ||
+        !keyData.key.startsWith(PREFIX) ||
+        !keyData.key.endsWith(SUFFIX) ||
+        keyData.expiresAt <= now
+    ) {
+        keyData = {
+            key: generateKey(),
+            expiresAt: now + DAY
+        };
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(keyData)
+        );
+    }
+
+    const display = document.getElementById("currentKey");
+
+    display.style.animation = "none";
+    display.textContent = keyData.key;
+
+    void display.offsetWidth;
+    display.style.animation = "keyReveal .8s ease";
+}
+
+/* TIMER */
+
+function updateTimer() {
+
+    if (!keyData || keyData.expiresAt <= Date.now()) {
+        loadKey();
+    }
+
+    const remaining = Math.max(
+        0,
+        keyData.expiresAt - Date.now()
+    );
+
+    const h = Math.floor(remaining / 3600000);
+    const m = Math.floor((remaining % 3600000) / 60000);
+    const s = Math.floor((remaining % 60000) / 1000);
+
+    const format = n => String(n).padStart(2, "0");
+
+    document.getElementById("timer").textContent =
+        `${format(h)}:${format(m)}:${format(s)}`;
+}
+
+/* COPY KEY */
+
+async function copyKey(event) {
+
+    const btn = document.getElementById("copyBtn");
+    const copyText = document.getElementById("copyText");
+    const toast = document.getElementById("toast");
+
+    /* RIPPLE EFFECT */
+
+    const rect = btn.getBoundingClientRect();
+    const ripple = document.createElement("span");
+
+    ripple.className = "ripple";
+    ripple.style.width = "30px";
+    ripple.style.height = "30px";
+    ripple.style.left = (event.clientX - rect.left - 15) + "px";
+    ripple.style.top = (event.clientY - rect.top - 15) + "px";
+
+    btn.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 700);
+
+    try {
+        await navigator.clipboard.writeText(keyData.key);
+    } catch {
+        const area = document.createElement("textarea");
+        area.value = keyData.key;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+    }
+
+    copyText.textContent = "✓ COPIED SUCCESSFULLY";
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        copyText.textContent = "COPY KEY";
+        toast.classList.remove("show");
+    }, 1800);
+}
+
+/* PARTICLE GENERATOR */
+
+const particles = document.getElementById("particles");
+
+for (let i = 0; i < 45; i++) {
+
+    const p = document.createElement("div");
+
+    p.className = "particle";
+    p.style.left = Math.random() * 100 + "%";
+    p.style.animationDuration = (8 + Math.random() * 16) + "s";
+    p.style.animationDelay = (-Math.random() * 20) + "s";
+    p.style.opacity = .2 + Math.random() * .6;
+
+    particles.appendChild(p);
+}
+
+/* START */
+
+loadKey();
+updateTimer();
+
+setInterval(updateTimer, 1000);
+
+</script>
+
+</body>
+</html>
